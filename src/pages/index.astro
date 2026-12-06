@@ -1,16 +1,301 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Carrusel from '../components/Carrusel.astro';
+import FormReserva from '../components/FormReserva.astro';
+import Lightbox from '../components/Lightbox.astro';
+import RedesFinal from '../components/RedesFinal.astro';
+import PaseoCard from '../components/PaseoCard.astro';
+import { obtenerPaseos, datosTarjeta } from '../lib/paseos';
+import { categorias } from '../data/categorias';
+
+const paseos = await obtenerPaseos();
+const paseosDestacados = paseos
+  .filter((paseo) => paseo.data.featured)
+  .slice(0, 3)
+  .map(datosTarjeta);
+
+const slidesEntorno = [
+  { src: '/img/Costanera linao 01.jpg', alt: 'Costanera de Linao' },
+  { src: '/img/Playa linao01.jpg', alt: 'Playa de Linao' },
+  { src: '/img/Playa linao 02.jpg', alt: 'Playa de Linao 2' },
+  { src: '/img/Playa linao03.jpg', alt: 'Playa de Linao 3' },
+];
+
+const slidesDormir = [
+  { src: '/img/Front.jpg', alt: 'Vista frontal' },
+  { src: '/img/Living 4 .jpg', alt: 'Living' },
+  { src: '/img/Cocina 4 .jpg', alt: 'Cocina 4' },
+  { src: '/img/Cocina 6 .jpg', alt: 'Cocina 6' },
+  { src: '/img/Puertas .jpg', alt: 'Puertas' },
+  { src: '/img/Pieza grande .jpg', alt: 'Pieza grande' },
+  { src: '/img/Pieza grande 3.jpg', alt: 'Pieza grande 3' },
+  { src: '/img/Pieza 01.jpg', alt: 'Pieza 01' },
+  { src: '/img/Pieza02.jpg', alt: 'Pieza 02' },
+  { src: '/img/baño.jpg', alt: 'Baño', clase: 'slide-vertical' },
+];
+
+const slidesExterior = [
+  { src: '/img/Terraza.jpg', alt: 'Terraza', clase: 'slide-vertical' },
+  { src: '/img/Terraza2.jpg', alt: 'Terraza 2', clase: 'slide-vertical' },
+  { src: '/img/Terraza 3.jpg', alt: 'Terraza 3', clase: 'slide-vertical' },
+  { src: '/img/Hamacas1.jpg', alt: 'Hamacas', clase: 'slide-vertical' },
+  { src: '/img/Arco .jpg', alt: 'Arco', clase: 'slide-vertical' },
+  { src: '/img/Entrada1.jpg', alt: 'Entrada', clase: 'slide-vertical' },
+];
+
+const slidesExteriores = [
+  { src: '/img/Front1.jpg', alt: 'Frente de la cabaña' },
+  { src: '/img/Esquina.jpg', alt: 'Esquina de la cabaña' },
+  { src: '/img/Exterior.jpg', alt: 'Exterior de la cabaña' },
+  { src: '/img/Porton.jpg', alt: 'Portón', clase: 'foto-porton' },
+  { src: '/img/Rio .jpg', alt: 'Río' },
+  { src: '/img/Exterior Rio .jpg', alt: 'Exterior junto al río' },
+];
+
+const seccion =
+  'flex min-h-screen flex-col items-center justify-center px-8 py-12 text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:py-12';
+const seccionTop = `${seccion} justify-start pt-[12vh] max-[900px]:pt-[6.5rem]`;
+
+const claseTituloSeccion = 'mb-6 text-3xl font-bold text-slate-900';
+const claseTexto =
+  'max-w-[48rem] font-nunito text-[clamp(1rem,1.6vw,1.25rem)] font-normal leading-[1.7] text-slate-700';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Vistas del Mar" mostrarInicio={false}>
+  <Hero slot="hero" />
+
+  <section id="quienes-somos" class={seccionTop}>
+    <h2 class={claseTituloSeccion}>Refugio en Chiloe</h2>
+    <p class={claseTexto}>
+      Cabañas Rutas del Mar tu descanso frente a la naturaleza en Chiloé
+
+      Descubre la tranquilidad de la Región de Los Lagos en un entorno natural privilegiado. Cabañas Rutas del Mar se
+      ubica en el sector rural de Linao, comuna de Ancud, a lo largo de la ruta costera Chacao - Quemchi (Km 20.700). Un
+      punto estratégico y sereno, ideal para recorrer los encantos de la isla o simplemente descansar rodeado de
+      vegetación y brisa marina.
+
+      Ubicación: Ruta Costera Chacao - Quemchi, Km 20.700, Sector Linao, Ancud.
+    </p>
+
+    <img
+      src="/img/Ubicacion.jpg"
+      alt="Ubicación de Cabañas Rutas del Mar, sector Rural de Linao, Ancud"
+      class="mt-10 block h-auto w-[min(95%,60rem)] rounded-xl object-cover shadow-[0_10px_30px_rgba(15,23,42,0.25)] max-[900px]:w-full"
+    />
+
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=-41.967089%2C-73.558993"
+      class="mt-7 inline-flex items-center gap-3 rounded-full border border-teal-700/45 bg-white px-6 py-3.5 font-nunito font-bold text-teal-700 no-underline shadow-[0_10px_25px_rgba(15,23,42,0.1)] transition hover:-translate-y-1 hover:bg-teal-700 hover:text-white hover:shadow-[0_18px_35px_rgba(15,118,110,0.28)] max-[900px]:flex-wrap max-[900px]:justify-center max-[900px]:gap-2 max-[900px]:px-5 max-[900px]:py-3 max-[900px]:text-center max-[900px]:text-sm"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 shrink-0">
+        <path
+          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"></path>
+        <circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+      </svg>
+      <span>Ver ubicación en Google Maps</span>
+      <span
+        class="border-l border-current pl-3 text-sm font-semibold max-[900px]:border-l-0 max-[900px]:pl-0 max-[900px]:text-[0.82rem]"
+      >
+        Linao, Ancud · Km 21.000
+      </span>
+    </a>
+  </section>
+
+  <section id="servicios" class={seccionTop}>
+    <h2 class={claseTituloSeccion}>Entorno</h2>
+    <p class={claseTexto}>
+      Nuestra cabaña te sitúa a pocos minutos de la Bahía de Linao y su pintoresca costanera, perfecta para caminatas al
+      atardecer, tomar fotografías o simplemente contemplar la vida marina y costera. Comodidad, privacidad y el paisaje
+      sureño que necesitas para recargar energías.
+    </p>
+    <Carrusel slides={slidesEntorno} />
+  </section>
+
+  <section id="dormir" class={seccionTop}>
+    <h2 class={claseTituloSeccion}>Espacios pensados para estar comodo</h2>
+    <p class={claseTexto}>
+      Entre el bosque, la terraza y el amplio lugar, la cabaña reúne espacios pensados para descansar sin apuro y
+      disfrutar Chiloé con calma.
+    </p>
+    <Carrusel slides={slidesDormir} clase="slider" />
+  </section>
+
+  <section id="entorno" class={seccionTop}>
+    <h2 class={claseTituloSeccion}>Aire Libre y Tranquilidad: El Entorno de la Cabaña</h2>
+    <p class={claseTexto}>
+      Ubicada a orillas del río, nuestra cabaña ofrece la combinación perfecta entre descanso y diversión en plena
+      naturaleza. Relájate en las terrazas y hamacas con el sonido del agua de fondo, o disfruta al aire libre con la
+      cancha de básquetbol y arcos de fútbol. Un espacio diseñado para desconectar del ritmo diario y reconectar con el
+      entorno.
+    </p>
+    <Carrusel slides={slidesExterior} clase="slider" />
+  </section>
+
+  <section id="exteriores" class={`${seccion} bg-gradient-to-b from-sky-50 to-sky-100`}>
+    <Carrusel slides={slidesExteriores} clase="slider slider-grande" />
+  </section>
+
+  <section id="paseos" class={`${seccionTop} bg-gradient-to-b from-sky-50 to-white`}>
+    <div
+      class="flex w-full max-w-[72rem] flex-col items-start justify-between gap-4 text-left sm:flex-row sm:items-end"
+    >
+      <div class="max-w-2xl">
+        <p class="font-nunito text-[0.72rem] font-bold uppercase tracking-[0.22em] text-teal-700">
+          Experiencias desde Linao
+        </p>
+        <h2 class={`${claseTituloSeccion} mt-2`}>Paseos para descubrir Chiloé</h2>
+        <p class="font-nunito text-[clamp(1rem,1.6vw,1.2rem)] leading-[1.7] text-slate-600">
+          Seis formas de salir a recorrer la isla: playa, iglesias patrimoniales, naturaleza y
+          aventura. Cada paseo tiene su guía completa con distancias, duración y recomendaciones.
+        </p>
+      </div>
+      <a
+        href="/paseos/"
+        class="inline-flex shrink-0 items-center gap-2 rounded-full border border-teal-700/40 bg-white px-5 py-2.5 font-nunito text-sm font-bold text-teal-700 no-underline shadow-[0_10px_25px_rgba(15,23,42,0.08)] transition hover:bg-teal-700 hover:text-white"
+      >
+        Ver los {paseos.length} paseos
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="mt-8 grid w-full max-w-[72rem] grid-cols-1 gap-6 text-left md:grid-cols-2 xl:grid-cols-3">
+      {paseosDestacados.map((paseo) => <PaseoCard paseo={paseo} />)}
+    </div>
+
+    <div class="mt-8 flex w-full max-w-[72rem] flex-wrap items-center gap-2 text-left">
+      <span class="font-nunito text-xs font-bold uppercase tracking-[0.15em] text-slate-500">
+        Explorar por categoría:
+      </span>
+      {
+        categorias.map((categoria) => (
+          <a
+            href={`/paseos/categoria/${categoria.slug}/`}
+            class="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.1em] text-slate-600 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
+          >
+            {categoria.nombre}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="checkin" class={seccionTop}>
+    <h2 class={claseTituloSeccion}>Check-in &amp; Check-out</h2>
+
+    <div class="my-4 mb-12 flex flex-wrap justify-center gap-8 max-[900px]:w-full max-[900px]:flex-col max-[900px]:items-center">
+      <div
+        class="flex min-w-[13rem] flex-col items-center gap-1.5 rounded-2xl bg-white px-12 py-8 shadow-[0_10px_30px_rgba(15,23,42,0.12)]"
+      >
+        <span class="text-4xl">🛎️</span>
+        <span class="font-nunito text-[0.85rem] font-bold uppercase tracking-[0.15em] text-slate-500">Check-in</span>
+        <span class="font-display text-[2.4rem] font-bold text-slate-900">15:00</span>
+      </div>
+      <div
+        class="flex min-w-[13rem] flex-col items-center gap-1.5 rounded-2xl bg-white px-12 py-8 shadow-[0_10px_30px_rgba(15,23,42,0.12)]"
+      >
+        <span class="text-4xl">🚪</span>
+        <span class="font-nunito text-[0.85rem] font-bold uppercase tracking-[0.15em] text-slate-500">Check-out</span>
+        <span class="font-display text-[2.4rem] font-bold text-slate-900">12:00</span>
+      </div>
+    </div>
+
+    <p class={claseTexto}>Lo que ofrece este lugar</p>
+    <ul
+      class="mt-6 grid w-full max-w-[52rem] grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-x-6 gap-y-4 text-left max-[900px]:grid-cols-1"
+    >
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        🏖️ Acceso compartido a la playa
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        🍳 Cocina
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        📶 Wifi
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        💻 Zona de trabajo privada en el alojamiento
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        🚗 Estacionamiento gratuito
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        🔥 Calefacción pellet
+      </li>
+      <li
+        class="flex items-center gap-3 rounded-xl bg-white px-5 py-4 font-nunito text-[1.05rem] text-slate-700 shadow-[0_4px_14px_rgba(15,23,42,0.08)]"
+      >
+        🍖 Parrilla
+      </li>
+    </ul>
+  </section>
+
+  <FormReserva />
+
+  <section id="video-final" class="relative min-h-screen p-0">
+    <div
+      class="video-overlay absolute inset-0 z-[1] flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-slate-900/45 to-slate-900/60 p-8 text-center max-[900px]:px-5 max-[900px]:pb-20 max-[900px]:pt-6"
+    >
+      <h2
+        class="text-3xl font-bold text-[#FDFBF7] [text-shadow:6px_6px_18px_rgba(15,23,42,0.7)]"
+      >
+        ¿Listo para desconectarte en la magia de Chiloé?
+      </h2>
+      <p
+        class="font-nunito text-[clamp(0.9rem,1.8vw,1.2rem)] font-semibold text-[#FDFBF7] [text-shadow:2px_3px_12px_rgba(15,23,42,0.7)]"
+      >
+        Elige tus fechas y reserva en segundos
+      </p>
+      <a
+        class="btn-whatsapp mt-3 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-8 py-3 font-nunito text-[clamp(0.9rem,1.4vw,1rem)] font-bold text-slate-950 no-underline shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition hover:-translate-y-0.5 hover:bg-[#1ebe58]"
+        href="#reserva"
+      >
+        <svg class="btn-whatsapp-icon block h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path>
+        </svg>
+        <span>Reservar tu estadía</span>
+      </a>
+    </div>
+
+    <RedesFinal />
+    <video
+      class="video-cabana block h-screen w-full object-cover max-[900px]:h-screen max-[900px]:min-h-[32rem]"
+      src="/img/Video.mp4"
+      autoplay
+      muted
+      loop
+      playsinline></video>
+  </section>
+
+  <Lightbox />
+
+  <Fragment slot="scripts">
+    <script is:inline src="/js/app.js?v=9"></script>
+  </Fragment>
+</Layout>

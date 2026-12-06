@@ -1,0 +1,99 @@
+---
+import { categorias } from '../data/categorias';
+
+interface PaseoVista {
+  slug: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  distance?: string;
+  duration: string;
+  difficulty: string;
+  categories: string[];
+}
+
+interface Props {
+  paseo: PaseoVista;
+  prioridad?: boolean;
+}
+
+const { paseo, prioridad = false } = Astro.props;
+
+const etiquetasCategoria = paseo.categories
+  .map((slug) => categorias.find((categoria) => categoria.slug === slug))
+  .filter((categoria) => categoria !== undefined);
+
+const href = `/paseos/${paseo.slug}/`;
+const busqueda = [paseo.title, paseo.summary, paseo.difficulty, ...paseo.categories]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  data-paseo-card
+  data-categorias={paseo.categories.join(' ')}
+  data-dificultad={paseo.difficulty}
+  data-busqueda={busqueda}
+  class="group flex h-full flex-col overflow-hidden rounded-card border border-slate-200/80 bg-white shadow-card transition duration-300 motion-safe:animate-rise hover:-translate-y-1.5 hover:border-brand-700/35 hover:shadow-lift"
+>
+  <a href={href} class="relative block overflow-hidden">
+    <img
+      src={paseo.image}
+      alt={paseo.imageAlt}
+      loading={prioridad ? 'eager' : 'lazy'}
+      class="h-60 w-full object-cover transition duration-700 group-hover:scale-105"
+    />
+    <span class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/5 to-transparent"></span>
+    <span
+      class="absolute left-5 top-5 rounded-full border border-white/30 bg-slate-950/55 px-3 py-1 font-nunito text-[0.68rem] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md"
+    >
+      {paseo.difficulty}
+    </span>
+    <span
+      class="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-teal-700/95 px-3 py-1.5 font-nunito text-xs font-bold text-white shadow-lg"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+      {paseo.duration}
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div class="flex flex-wrap gap-2">
+      {
+        etiquetasCategoria.map((categoria) => (
+          <a
+            href={`/paseos/categoria/${categoria.slug}/`}
+            class="rounded-full border border-teal-700/20 bg-teal-50 px-2.5 py-1 font-nunito text-[0.68rem] font-bold uppercase tracking-[0.12em] text-teal-800 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
+          >
+            {categoria.nombre}
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="font-display text-[1.55rem] font-semibold leading-tight text-slate-900">
+      <a href={href} class="no-underline transition hover:text-teal-800">{paseo.title}</a>
+    </h2>
+
+    <p class="font-nunito text-[0.98rem] leading-relaxed text-slate-600">{paseo.summary}</p>
+
+    <div class="mt-auto flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+      <span class="font-nunito text-xs font-semibold leading-snug text-slate-500">
+        {paseo.distance ?? 'Cerca de la cabaña'}
+      </span>
+      <a
+        href={href}
+        class="inline-flex shrink-0 items-center gap-1.5 font-nunito text-sm font-bold text-teal-700 no-underline transition hover:gap-2.5 hover:text-teal-900"
+      >
+        Ver detalle
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

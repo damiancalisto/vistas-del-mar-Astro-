@@ -1,0 +1,187 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PaseoCard from '../../components/PaseoCard.astro';
+import { obtenerPaseos, datosTarjeta, categoriasDePaseo } from '../../lib/paseos';
+
+export async function getStaticPaths() {
+  const paseos = await obtenerPaseos();
+
+  return paseos.map((paseo) => ({
+    params: { slug: paseo.id },
+    props: { paseo },
+  }));
+}
+
+const { paseo } = Astro.props;
+const { Content } = await render(paseo);
+const categoriasPaseo = categoriasDePaseo(paseo);
+
+const todos = await obtenerPaseos();
+const relacionados = todos
+  .filter(
+    (otro) =>
+      otro.id !== paseo.id &&
+      otro.data.categories.some((categoria) => paseo.data.categories.includes(categoria)),
+  )
+  .slice(0, 3)
+  .map(datosTarjeta);
+---
+
+<Layout
+  title={`${paseo.data.title} - Paseos - Cabaña Rutas del Mar`}
+  description={paseo.data.summary}
+>
+  <section class="relative isolate min-h-[62vh] overflow-hidden bg-slate-900 px-6 pb-24 pt-28 text-white sm:px-8">
+    <img
+      src={paseo.data.image}
+      alt={paseo.data.imageAlt}
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/55 to-slate-950/20"></div>
+
+    <div class="mx-auto flex min-h-[42vh] w-full max-w-6xl flex-col justify-end">
+      <nav aria-label="Migas de pan" class="flex flex-wrap items-center gap-2 font-nunito text-sm text-slate-200">
+        <a href="/" class="text-slate-200 no-underline transition hover:text-teal-300">Inicio</a>
+        <span class="text-slate-400">/</span>
+        <a href="/paseos/" class="text-slate-200 no-underline transition hover:text-teal-300">Paseos</a>
+        <span class="text-slate-400">/</span>
+        <span class="text-teal-300">{paseo.data.title}</span>
+      </nav>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {
+          categoriasPaseo.map((categoria) => (
+            <a
+              href={`/paseos/categoria/${categoria.slug}/`}
+              class="rounded-full border border-white/25 bg-white/10 px-3 py-1 font-nunito text-[0.68rem] font-bold uppercase tracking-[0.15em] text-white no-underline backdrop-blur-md transition hover:border-teal-300 hover:bg-teal-500/20"
+            >
+              {categoria.nombre}
+            </a>
+          ))
+        }
+      </div>
+
+      <h1 class="mt-3 max-w-4xl font-display text-[clamp(2.8rem,7vw,5.4rem)] font-semibold leading-[0.95] text-white">
+        {paseo.data.title}
+      </h1>
+      <p class="mt-4 max-w-2xl font-nunito text-[clamp(1rem,1.8vw,1.25rem)] leading-relaxed text-slate-200">
+        {paseo.data.summary}
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-2.5 font-nunito text-sm font-semibold">
+        <span class="rounded-full border border-white/20 bg-slate-950/45 px-3.5 py-2 text-slate-100 backdrop-blur-md">
+          {paseo.data.duration}
+        </span>
+        <span class="rounded-full border border-white/20 bg-slate-950/45 px-3.5 py-2 text-slate-100 backdrop-blur-md">
+          Dificultad {paseo.data.difficulty.toLowerCase()}
+        </span>
+        {
+          paseo.data.distance && (
+            <span class="rounded-full border border-white/20 bg-slate-950/45 px-3.5 py-2 text-slate-100 backdrop-blur-md">
+              {paseo.data.distance}
+            </span>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-10 mx-auto -mt-14 w-[min(95%,72rem)] max-[900px]:w-[calc(100%-2.5rem)]">
+    <div class="grid items-start gap-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(17rem,0.75fr)]">
+      <article class="rounded-[1.75rem] border border-slate-200/80 bg-white p-7 shadow-[0_30px_80px_-36px_rgba(15,23,42,0.45)] sm:p-9">
+        <p class="font-nunito text-[0.72rem] font-bold uppercase tracking-[0.2em] text-teal-700">
+          Guía completa
+        </p>
+        <div
+          class="paseo-contenido mt-4 font-nunito text-[1.02rem] leading-[1.8] text-slate-700 [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-[1.9rem] [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:text-slate-900 [&_li]:pl-1 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_li]:marker:text-teal-700"
+        >
+          <Content />
+        </div>
+
+        <a
+          href="/paseos/"
+          class="mt-10 inline-flex items-center gap-2 font-nunito font-bold text-teal-700 no-underline transition hover:gap-3 hover:text-teal-900"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M11 6l-6 6 6 6"></path>
+          </svg>
+          Volver a todos los paseos
+        </a>
+      </article>
+
+      <aside class="flex flex-col gap-5 lg:sticky lg:top-24">
+        <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.35)]">
+          <h2 class="font-display text-2xl font-semibold text-slate-900">Datos del paseo</h2>
+          <dl class="mt-4 flex flex-col gap-4 font-nunito text-sm">
+            <div>
+              <dt class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-slate-500">Duración</dt>
+              <dd class="mt-1 font-semibold text-slate-800">{paseo.data.duration}</dd>
+            </div>
+            <div>
+              <dt class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-slate-500">Dificultad</dt>
+              <dd class="mt-1 font-semibold text-slate-800">{paseo.data.difficulty}</dd>
+            </div>
+            {
+              paseo.data.distance && (
+                <div>
+                  <dt class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-slate-500">Distancia</dt>
+                  <dd class="mt-1 font-semibold text-slate-800">{paseo.data.distance}</dd>
+                </div>
+              )
+            }
+          </dl>
+        </div>
+
+        <div class="rounded-[1.5rem] bg-slate-900 p-6 text-white shadow-[0_18px_50px_-30px_rgba(15,23,42,0.5)]">
+          <h2 class="font-display text-2xl font-semibold">Lo esencial</h2>
+          <ul class="mt-4 flex flex-col gap-3 font-nunito text-sm leading-relaxed text-slate-200">
+            {
+              paseo.data.highlights.map((highlight) => (
+                <li class="flex gap-2.5">
+                  <span class="mt-0.5 text-teal-300">✓</span>
+                  <span>{highlight}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <a
+          href="/contacto/"
+          class="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-teal-700 p-5 text-white no-underline shadow-[0_18px_45px_-20px_rgba(15,118,110,0.6)] transition hover:-translate-y-0.5 hover:bg-teal-800"
+        >
+          <span>
+            <span class="block font-display text-xl font-semibold">Planifica tu visita</span>
+            <span class="mt-1 block font-nunito text-sm text-teal-100">Te ayudamos a organizar el recorrido.</span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 shrink-0 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  {
+    relacionados.length > 0 && (
+      <section class="mx-auto mt-16 w-[min(95%,72rem)] pb-6 max-[900px]:w-full">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-nunito text-[0.72rem] font-bold uppercase tracking-[0.2em] text-teal-700">
+              Sigue explorando
+            </p>
+            <h2 class="mt-1 text-3xl font-bold text-slate-900">También te puede interesar</h2>
+          </div>
+          <a href="/paseos/" class="font-nunito text-sm font-bold text-teal-700 no-underline hover:text-teal-900">
+            Ver todos
+          </a>
+        </div>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {relacionados.map((relacionado) => <PaseoCard paseo={relacionado} />)}
+        </div>
+      </section>
+    )
+  }
+</Layout>
