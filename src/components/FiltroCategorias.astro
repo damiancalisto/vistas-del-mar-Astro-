@@ -1,0 +1,28 @@
+---
+interface Filtro {
+  valor: string;
+  label: string;
+}
+
+interface Props {
+  filtros: Filtro[];
+}
+
+const { filtros } = Astro.props;
+---
+
+<div class="mx-auto mt-8 flex flex-wrap justify-center gap-2" data-filtros>
+  {
+    filtros.map((filtro) => (
+      <button
+        type="button"
+        data-filtro={filtro.valor}
+        data-active={filtro.valor === 'todos' ? 'true' : 'false'}
+        aria-pressed={filtro.valor === 'todos' ? 'true' : 'false'}
+        class="cursor-pointer rounded-full border border-teal-700/40 bg-white px-5 py-2 font-nunito text-sm font-bold text-teal-700 transition hover:bg-teal-50 data-[active=true]:border-teal-700 data-[active=true]:bg-teal-700 data-[active=true]:text-white"
+      >
+        {filtro.label}
+      </button>
+    ))
+  }
+</div>

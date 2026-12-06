@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ResenaGeneral from '../../components/ResenaGeneral.astro';
+import OpinionCard from '../../components/OpinionCard.astro';
+import ModalOpinion from '../../components/ModalOpinion.astro';
+import { opinionesBase } from '../../data/opiniones';
+---
+
+<Layout title="Opiniones - Cabaña Rutas del Mar">
+  <section
+    class="flex min-h-screen flex-col items-stretch justify-center px-8 pb-12 pt-24 text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:pt-[6.5rem]"
+  >
+    <h1 class="mb-4 font-script text-[clamp(2.6rem,6vw,4.6rem)] text-slate-900 max-[900px]:text-[clamp(2rem,9vw,2.8rem)]">
+      Opiniones
+    </h1>
+
+    <div
+      class="opiniones-header mx-auto mt-5 flex w-[min(95%,56rem)] justify-end max-[900px]:w-full max-[900px]:justify-center"
+    >
+      <button
+        type="button"
+        class="boton-agregar-opinion inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-teal-700 px-6 py-3 font-nunito font-bold text-white shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-[0_12px_24px_rgba(15,118,110,0.24)]"
+        id="btn-agregar-opinion"
+      >
+        Agregar opinión
+      </button>
+    </div>
+
+    <ResenaGeneral opiniones={opinionesBase} />
+
+    <div
+      class="opiniones-grid mx-auto grid w-[min(95%,64rem)] grid-cols-1 gap-6 max-[900px]:w-full min-[901px]:grid-cols-2"
+      id="opiniones-grid"
+    >
+      {opinionesBase.map((opinion) => <OpinionCard opinion={opinion} />)}
+    </div>
+  </section>
+
+  <ModalOpinion />
+
+  <Fragment slot="scripts">
+    <script is:inline src="/js/opiniones.js"></script>
+  </Fragment>
+</Layout>

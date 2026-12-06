@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TarjetaTarifa from '../../components/TarjetaTarifa.astro';
+import { tarifas } from '../../data/tarifas';
+
+const precios = tarifas.map((tarifa) => ({
+  valor: tarifa.Temporada.toLowerCase().includes('alta') ? 'alta' : 'baja',
+  label: `${tarifa.Temporada} · ${tarifa.meses}`,
+  precio: Number(tarifa.precio.replace(/[^\d]/g, '')),
+}));
+
+const claseControl =
+  'w-full rounded-[10px] border border-slate-300 bg-slate-50 px-4 py-3 font-nunito text-base text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30';
+---
+
+<Layout title="Tarifas - Cabaña Rutas del Mar">
+  <section
+    class="flex min-h-screen flex-col items-stretch justify-center px-8 pb-12 pt-24 text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:pt-[6.5rem]"
+  >
+    <h1 class="mb-4 font-script text-[clamp(2.6rem,6vw,4.6rem)] text-slate-900 max-[900px]:text-[clamp(2rem,9vw,2.8rem)]">
+      Tarifas
+    </h1>
+
+    <div class="mx-auto mt-10 grid w-[min(95%,58rem)] grid-cols-1 gap-7 max-[880px]:w-full min-[881px]:grid-cols-2">
+      {tarifas.map((tarifa) => <TarjetaTarifa tarifa={tarifa} />)}
+    </div>
+
+    <div
+      class="mx-auto mt-12 w-[min(95%,58rem)] rounded-2xl border border-slate-200 bg-white p-7 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] max-[900px]:w-full max-[900px]:p-5"
+    >
+      <h2 class="text-2xl font-bold text-slate-900">Cotizador rápido de estadía</h2>
+      <p class="mt-2 font-nunito text-slate-600">
+        Elige la cantidad de noches y la temporada para estimar el valor total de tu estadía.
+      </p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="cotizador-noches" class="font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+            Cantidad de noches
+          </label>
+          <input
+            id="cotizador-noches"
+            type="number"
+            min="1"
+            max="30"
+            value="2"
+            inputmode="numeric"
+            class={claseControl}
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="cotizador-temporada" class="font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+            Tipo de tarifa
+          </label>
+          <select id="cotizador-temporada" class={claseControl}>
+            {
+              precios.map((opcion) => (
+                <option value={opcion.valor} data-precio={opcion.precio}>
+                  {opcion.label}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-xl border border-teal-700/20 bg-teal-50 p-5" aria-live="polite">
+        <p class="font-nunito text-xs font-bold uppercase tracking-[0.14em] text-teal-700">Total estimado</p>
+        <p id="cotizador-total" class="mt-1 font-display text-4xl font-bold text-teal-700">—</p>
+        <p id="cotizador-detalle" class="mt-1 font-nunito text-sm text-slate-600"></p>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      const noches = document.getElementById('cotizador-noches');
+      const temporada = document.getElementById('cotizador-temporada');
+      const total = document.getElementById('cotizador-total');
+      const detalle = document.getElementById('cotizador-detalle');
+
+      if (noches && temporada && total && detalle) {
+        const formato = new Intl.NumberFormat('es-CL', {
+          style: 'currency',
+          currency: 'CLP',
+          maximumFractionDigits: 0,
+        });
+
+        const actualizar = () => {
+          const cantidad = Math.max(1, Math.min(30, Number.parseInt(noches.value, 10) || 1));
+          const opcion = temporada.selectedOptions[0];
+          const precio = Number(opcion.dataset.precio);
+
+          total.textContent = formato.format(cantidad * precio);
+          detalle.textContent = `${cantidad} ${cantidad === 1 ? 'noche' : 'noches'} · ${opcion.textContent}`;
+        };
+
+        noches.addEventListener('input', actualizar);
+        temporada.addEventListener('change', actualizar);
+        actualizar();
+      }
+    </script>
+  </Fragment>
+</Layout>

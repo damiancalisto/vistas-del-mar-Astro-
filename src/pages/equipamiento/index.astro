@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoriaEquipamiento from '../../components/CategoriaEquipamiento.astro';
+import FiltroCategorias from '../../components/FiltroCategorias.astro';
+import { equipamiento } from '../../data/equipamiento';
+
+const filtros = [
+  { valor: 'todos', label: 'Todos' },
+  { valor: 'interior', label: 'Interior' },
+  { valor: 'exterior', label: 'Exterior' },
+];
+---
+
+<Layout title="Equipamiento - Cabaña Rutas del Mar">
+  <section
+    class="flex min-h-screen flex-col items-stretch justify-center px-8 pb-12 pt-24 text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:pt-[6.5rem]"
+  >
+    <h1 class="mb-4 font-script text-[clamp(2.6rem,6vw,4.6rem)] text-slate-900 max-[900px]:text-[clamp(2rem,9vw,2.8rem)]">
+      Equipamiento
+    </h1>
+    <p class="font-nunito text-[clamp(1rem,1.6vw,1.25rem)] font-normal leading-[1.7] text-slate-700">
+      Todo lo que incluye tu estadía.
+    </p>
+
+    <FiltroCategorias filtros={filtros} />
+
+    <div
+      class="mx-auto mt-9 grid w-[min(95%,72rem)] grid-cols-1 gap-6 max-[900px]:w-full min-[681px]:grid-cols-2 min-[981px]:grid-cols-3"
+    >
+      {equipamiento.map((categoria) => <CategoriaEquipamiento categoria={categoria} />)}
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="/js/filtros.js"></script>
+    <script is:inline defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script is:inline>
+      const iniciarIconosLucide = () => window.lucide?.createIcons();
+      if (window.lucide) {
+        iniciarIconosLucide();
+      } else {
+        window.addEventListener('load', iniciarIconosLucide, { once: true });
+      }
+    </script>
+  </Fragment>
+</Layout>

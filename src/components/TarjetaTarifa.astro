@@ -1,0 +1,44 @@
+---
+import type { Tarifa } from '../data/tarifas';
+
+interface Props {
+  tarifa: Tarifa;
+}
+
+const { tarifa } = Astro.props;
+---
+
+<article
+  class:list={[
+    'tarifa-card relative flex flex-col gap-3.5 overflow-hidden rounded-[20px] border bg-[radial-gradient(circle_at_top,#f8fafc,#ffffff_55%)] p-10 text-left shadow-[0_18px_40px_rgba(15,23,42,0.12)] transition hover:-translate-y-1.5 hover:border-teal-700/55 hover:shadow-[0_24px_50px_rgba(15,118,110,0.2)] max-[900px]:p-8 max-[900px]:px-5',
+    tarifa.destacada
+      ? 'border-teal-700/50 shadow-[0_22px_50px_rgba(15,118,110,0.16)]'
+      : 'border-slate-400/25',
+  ]}
+>
+  <span
+    class="tarifa-badge self-start rounded-full bg-gradient-to-r from-teal-700 to-teal-400 px-4 py-1.5 font-nunito text-[0.9rem] font-bold uppercase tracking-[0.08em] text-white"
+  >
+    Temporada Actual
+  </span>
+
+  <h2 class="font-display text-[clamp(2rem,5vw,3rem)] tracking-[0.18em] text-slate-900">{tarifa.Temporada}</h2>
+  <p class="tarifa-meses font-nunito text-[0.95rem] text-slate-600">{tarifa.meses}</p>
+  <p class="tarifa-precio font-display text-[clamp(3.4rem,9vw,5rem)] font-bold leading-[0.95] text-teal-700">
+    {tarifa.precio}
+  </p>
+  <p class="tarifa-detalle font-nunito text-base text-slate-600">{tarifa.detalle}</p>
+
+  <div class="my-1 h-px w-full bg-gradient-to-r from-teal-700/45 to-transparent"></div>
+
+  <ul class="tarifa-lista flex list-none flex-col gap-2.5 p-0 font-nunito text-[0.98rem] text-slate-700">
+    {tarifa.incluye.map((item) => <li>✓ {item}</li>)}
+  </ul>
+
+  <a
+    href="/#reserva"
+    class="tarifa-boton mt-5 self-center rounded-full bg-gradient-to-r from-teal-700 to-teal-400 px-10 py-3.5 font-nunito font-bold text-white no-underline shadow-[0_14px_30px_rgba(15,118,110,0.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,118,110,0.28)]"
+  >
+    Consultar Disponibilidad
+  </a>
+</article>

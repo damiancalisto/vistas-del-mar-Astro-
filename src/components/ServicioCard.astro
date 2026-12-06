@@ -1,0 +1,23 @@
+---
+import type { Servicio } from '../data/servicios';
+
+interface Props {
+  servicio: Servicio;
+}
+
+const { servicio } = Astro.props;
+---
+
+<article
+  data-category={servicio.categoria}
+  class:list={[
+    'servicio-card flex flex-col items-center gap-2.5 rounded-2xl border border-transparent bg-white p-7 text-center shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)]',
+    servicio.ancho && 'col-span-full',
+  ]}
+>
+  <div class="servicio-icono mb-1 text-[2rem]">{servicio.icono}</div>
+  <h2 class="servicio-titulo font-nunito text-[1.05rem] font-bold uppercase tracking-[0.12em] text-slate-900">
+    {servicio.titulo}
+  </h2>
+  <p class="font-nunito text-[0.98rem] leading-relaxed text-slate-600">{servicio.descripcion}</p>
+</article>

@@ -1,0 +1,59 @@
+---
+const claseCampo =
+  'w-full rounded-xl border border-slate-400/60 px-4 py-3 font-nunito text-[0.98rem] text-slate-800 resize-y outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30';
+---
+
+<div class="modal-opinion fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/55 p-4" id="modal-opinion">
+  <div
+    class="modal-opinion-contenido relative flex w-[min(90%,32rem)] flex-col gap-5 rounded-[18px] bg-white px-11 py-10 shadow-[0_30px_60px_rgba(15,23,42,0.25)] max-[900px]:max-h-[90vh] max-[900px]:w-full max-[900px]:overflow-y-auto max-[900px]:px-5 max-[900px]:py-7"
+  >
+    <button
+      class="modal-cerrar absolute right-5 top-4 border-0 bg-transparent text-[2rem] leading-none text-slate-600"
+      id="modal-cerrar"
+      aria-label="Cerrar"
+    >
+      &times;
+    </button>
+
+    <h2 class="modal-opinion-titulo text-center font-display text-[clamp(1.8rem,4vw,2.6rem)] text-slate-900">
+      Dejar una opinión
+    </h2>
+
+    <form class="form-opinion flex flex-col gap-4" id="form-opinion">
+      <div class="form-opinion-grupo flex flex-col gap-2.5">
+        <label for="opinion-nombre" class="font-nunito font-bold text-slate-900">Nombre</label>
+        <input type="text" id="opinion-nombre" name="nombre" required class={claseCampo} />
+      </div>
+
+      <div class="form-opinion-grupo flex flex-col gap-2.5">
+        <label class="font-nunito font-bold text-slate-900">Calificación</label>
+        <div class="calificacion-estrellas flex gap-1.5" id="calificacion-estrellas">
+          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="1" aria-label="1 estrella">★</button>
+          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="2" aria-label="2 estrellas">★</button>
+          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="3" aria-label="3 estrellas">★</button>
+          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="4" aria-label="4 estrellas">★</button>
+          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="5" aria-label="5 estrellas">★</button>
+        </div>
+        <input type="hidden" id="opinion-calificacion" name="calificacion" value="0" required />
+      </div>
+
+      <div class="form-opinion-grupo flex flex-col gap-2.5">
+        <label for="opinion-comentario" class="font-nunito font-bold text-slate-900">Comentario</label>
+        <textarea id="opinion-comentario" name="comentario" rows="4" required class={claseCampo}></textarea>
+      </div>
+
+      <p
+        class="form-opinion-mensaje min-h-5 text-center font-nunito text-[0.95rem] text-teal-700 data-[error=true]:text-red-600"
+        id="form-opinion-mensaje"
+      >
+      </p>
+
+      <button
+        type="submit"
+        class="boton-enviar-opinion self-center rounded-full bg-teal-700 px-10 py-3 font-nunito font-bold text-white shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-[0_12px_24px_rgba(15,118,110,0.24)]"
+      >
+        Publicar opinión
+      </button>
+    </form>
+  </div>
+</div>

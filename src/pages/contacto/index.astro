@@ -1,0 +1,258 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const telefono = '+56 9 2825 1817';
+const coordenadas = '-41.967089, -73.558993';
+const direccion = 'Ruta Costera Chacao - Quemchi, Km 20.700, Sector Linao, Ancud, Región de Los Lagos';
+const mapa = 'https://www.google.com/maps/search/?api=1&query=-41.967089%2C-73.558993';
+
+const claseControl =
+  'w-full rounded-[10px] border border-slate-300 bg-slate-50 px-4 py-3 font-nunito text-base text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 data-[estado=ok]:border-green-500 data-[estado=error]:border-red-400';
+const claseBotonCopiar =
+  'inline-flex cursor-pointer items-center justify-center rounded-full border border-teal-700/45 bg-white px-5 py-2.5 font-nunito text-sm font-bold text-teal-700 transition hover:bg-teal-700 hover:text-white disabled:cursor-default disabled:opacity-80';
+---
+
+<Layout title="Contacto y Ubicación - Cabaña Rutas del Mar">
+  <section
+    class="flex min-h-screen flex-col items-center justify-start px-8 pb-12 pt-24 text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:pt-[6.5rem]"
+  >
+    <h1 class="mb-4 font-script text-[clamp(2.6rem,6vw,4.6rem)] text-slate-900 max-[900px]:text-[clamp(2rem,9vw,2.8rem)]">
+      Contacto y Ubicación
+    </h1>
+    <p class="max-w-2xl font-nunito text-[clamp(1rem,1.6vw,1.2rem)] leading-[1.7] text-slate-600">
+      Estamos en el sector Linao, en la ruta costera entre Chacao y Quemchi. Escríbenos o copia nuestros datos para
+      llegar sin problemas.
+    </p>
+
+    <div class="mt-10 grid w-[min(95%,64rem)] gap-6 text-left md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_10px_30px_rgba(15,23,42,0.1)] max-[900px]:p-5">
+        <h2 class="text-2xl font-bold text-slate-900">Datos de contacto</h2>
+
+        <dl class="mt-5 flex flex-col gap-4 font-nunito text-slate-700">
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">WhatsApp</dt>
+            <dd class="mt-1 text-lg font-semibold text-slate-900">{telefono}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Dirección</dt>
+            <dd class="mt-1 leading-relaxed">{direccion}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Coordenadas</dt>
+            <dd class="mt-1 font-mono text-sm text-slate-700">{coordenadas}</dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" class={claseBotonCopiar} data-copiar={telefono}>Copiar número</button>
+          <button type="button" class={claseBotonCopiar} data-copiar={coordenadas}>Copiar coordenadas</button>
+        </div>
+
+        <a
+          href={mapa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center gap-2 rounded-full bg-teal-700 px-5 py-2.5 font-nunito text-sm font-bold text-white no-underline shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linejoin="round"
+            ></path>
+            <circle cx="12" cy="9" r="2.6"></circle>
+          </svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+
+      <form
+        id="form-contacto"
+        class="rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_10px_30px_rgba(15,23,42,0.1)] max-[900px]:p-5"
+        novalidate
+      >
+        <h2 class="text-2xl font-bold text-slate-900">Envíanos un mensaje</h2>
+        <p class="mt-2 font-nunito text-sm text-slate-600">
+          Completa los campos y te responderemos por WhatsApp.
+        </p>
+
+        <div class="mt-5 flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="contacto-nombre" class="font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+              Nombre
+            </label>
+            <input
+              id="contacto-nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              class={claseControl}
+              required
+            />
+            <p class="hidden text-sm font-semibold text-red-600" id="error-nombre"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contacto-email" class="font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+              Correo electrónico
+            </label>
+            <input
+              id="contacto-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="tucorreo@ejemplo.com"
+              class={claseControl}
+              required
+            />
+            <p class="hidden text-sm font-semibold text-red-600" id="error-email"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contacto-mensaje" class="font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+              Mensaje
+            </label>
+            <textarea
+              id="contacto-mensaje"
+              name="mensaje"
+              rows="5"
+              placeholder="Cuéntanos qué necesitas"
+              class={`${claseControl} resize-y`}
+              required></textarea>
+            <p class="hidden text-sm font-semibold text-red-600" id="error-mensaje"></p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="mt-5 inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-teal-700 px-7 py-3 font-nunito font-bold text-white shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800"
+        >
+          Enviar mensaje
+        </button>
+
+        <p
+          id="contacto-estado"
+          class="mt-4 hidden rounded-xl border border-green-200 bg-green-50 p-4 font-nunito text-sm font-semibold text-green-800"
+          role="status"
+          aria-live="polite"
+        >
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      // Copiar teléfono y coordenadas.
+      const copiarTexto = async (texto) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(texto);
+            return;
+          } catch (error) {
+            // Si el navegador bloquea el portapapeles, se usa el fallback.
+          }
+        }
+
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        const copiado = document.execCommand('copy');
+        area.remove();
+
+        if (!copiado) throw new Error('No se pudo copiar');
+      };
+
+      document.querySelectorAll('[data-copiar]').forEach((boton) => {
+        boton.addEventListener('click', async () => {
+          const textoOriginal = boton.textContent;
+          try {
+            await copiarTexto(boton.dataset.copiar);
+            boton.textContent = '¡Copiado!';
+          } catch (error) {
+            boton.textContent = 'No se pudo copiar';
+          }
+
+          boton.disabled = true;
+          setTimeout(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+          }, 2000);
+        });
+      });
+
+      // Validación visual en vivo.
+      const formContacto = document.getElementById('form-contacto');
+      const estado = document.getElementById('contacto-estado');
+
+      const marcarCampo = (input, error, valido) => {
+        input.dataset.estado = valido ? 'ok' : 'error';
+        error.classList.toggle('hidden', valido);
+      };
+
+      if (formContacto) {
+        const nombre = document.getElementById('contacto-nombre');
+        const email = document.getElementById('contacto-email');
+        const mensaje = document.getElementById('contacto-mensaje');
+        const errorNombre = document.getElementById('error-nombre');
+        const errorEmail = document.getElementById('error-email');
+        const errorMensaje = document.getElementById('error-mensaje');
+
+        const emailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
+
+        const validarNombre = (mostrar) => {
+          const valido = nombre.value.trim().length >= 2;
+          errorNombre.textContent = mostrar && !valido ? 'Ingresa tu nombre (mínimo 2 caracteres).' : '';
+          if (mostrar) marcarCampo(nombre, errorNombre, valido);
+          return valido;
+        };
+
+        const validarEmail = (mostrar) => {
+          const valido = emailValido(email.value);
+          errorEmail.textContent = mostrar && !valido ? 'Ingresa un correo electrónico válido.' : '';
+          if (mostrar) marcarCampo(email, errorEmail, valido);
+          return valido;
+        };
+
+        const validarMensaje = (mostrar) => {
+          const valido = mensaje.value.trim().length >= 10;
+          errorMensaje.textContent = mostrar && !valido ? 'Escribe un mensaje de al menos 10 caracteres.' : '';
+          if (mostrar) marcarCampo(mensaje, errorMensaje, valido);
+          return valido;
+        };
+
+        nombre.addEventListener('input', () => validarNombre(true));
+        email.addEventListener('input', () => validarEmail(true));
+        mensaje.addEventListener('input', () => validarMensaje(true));
+
+        nombre.addEventListener('blur', () => validarNombre(true));
+        email.addEventListener('blur', () => validarEmail(true));
+        mensaje.addEventListener('blur', () => validarMensaje(true));
+
+        formContacto.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombreOk = validarNombre(true);
+          const emailOk = validarEmail(true);
+          const mensajeOk = validarMensaje(true);
+
+          if (!nombreOk || !emailOk || !mensajeOk) {
+            estado.classList.add('hidden');
+            return;
+          }
+
+          const texto = [
+            'Contacto desde la web - Cabaña Rutas del Mar',
+            `Nombre: ${nombre.value.trim()}`,
+            `Correo: ${email.value.trim()}`,
+            `Mensaje: ${mensaje.value.trim()}`,
+          ].join('\n');
+
+          window.open(`https://wa.me/56928251817?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+          estado.textContent = 'Abrimos WhatsApp con tu mensaje. Si no se abrió, escríbenos al +56 9 2825 1817.';
+          estado.classList.remove('hidden');
+        });
+      }
+    </script>
+  </Fragment>
+</Layout>

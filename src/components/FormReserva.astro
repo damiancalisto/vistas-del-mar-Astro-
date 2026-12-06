@@ -1,0 +1,178 @@
+---
+const claseInput =
+  'rounded-[10px] border border-slate-300 bg-slate-50 px-4 py-3 font-nunito text-base text-slate-900 outline-none transition focus:border-yellow-300 focus:ring-2 focus:ring-yellow-300';
+
+const claseEtiqueta =
+  'font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-500';
+
+const claseBotonCalendario =
+  'calendario-nav grid h-9 w-9 place-items-center rounded-full border border-slate-300 bg-white text-teal-700 transition hover:border-teal-700 hover:bg-teal-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-35';
+---
+
+<section
+  id="reserva"
+  class="flex min-h-screen flex-col items-center justify-start px-8 pb-12 pt-[12vh] text-center max-[900px]:min-h-0 max-[900px]:px-5 max-[900px]:pt-[6.5rem]"
+>
+  <h2 class="mb-6 text-3xl font-bold text-slate-900">Reserva tu estadía</h2>
+  <p
+    class="max-w-[48rem] font-nunito text-[clamp(1rem,1.6vw,1.25rem)] font-normal leading-[1.7] text-slate-700"
+  >
+    Elige las fechas de tu llegada y salida. El check-in es a partir de las 15:00 y el check-out hasta las 12:00.
+  </p>
+
+  <form
+    id="form-reserva"
+    class="mt-8 grid w-[min(95%,56rem)] grid-cols-[repeat(2,minmax(14rem,1fr))] gap-x-6 gap-y-5 rounded-2xl bg-white p-10 shadow-[0_10px_30px_rgba(15,23,42,0.12)] max-[900px]:w-full max-[900px]:grid-cols-1 max-[900px]:gap-4 max-[900px]:p-7 max-[900px]:px-5"
+    novalidate
+  >
+    <div class="campo-calendario col-span-full flex flex-col items-center gap-2 text-left">
+      <label id="cal-label" class={claseEtiqueta}>Fechas de tu estadía</label>
+
+      <div
+        class="calendario mt-1 w-full max-w-[30rem] rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
+        id="calendario-reserva"
+        role="group"
+        aria-labelledby="cal-label"
+      >
+        <div class="calendario-cabecera mb-3 flex items-center justify-between gap-4">
+          <button type="button" class={claseBotonCalendario} id="cal-prev" aria-label="Mes anterior">
+            &#10094;
+          </button>
+          <span class="calendario-mes font-nunito text-base font-bold capitalize text-slate-900" id="cal-mes">—</span>
+          <button type="button" class={claseBotonCalendario} id="cal-next" aria-label="Mes siguiente">
+            &#10095;
+          </button>
+        </div>
+
+        <div class="calendario-semana grid grid-cols-7 gap-1" aria-hidden="true">
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Lu</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Ma</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Mi</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Ju</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Vi</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Sá</span>
+          <span class="py-1 text-center font-nunito text-xs font-bold text-slate-500">Do</span>
+        </div>
+
+        <div class="calendario-grid mt-1 grid grid-cols-7 gap-1" id="cal-grid"></div>
+
+        <div
+          class="calendario-leyenda mt-3.5 flex flex-wrap justify-center gap-3.5 font-nunito text-[0.78rem] text-slate-500"
+        >
+          <span class="inline-flex items-center gap-1.5">
+            <i class="inline-block h-2.5 w-2.5 rounded-[3px] border border-slate-300 bg-white" aria-hidden="true"></i>
+            Disponible
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <i class="inline-block h-2.5 w-2.5 rounded-[3px] border border-red-300 bg-red-100" aria-hidden="true"></i>
+            Ocupado
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <i class="inline-block h-2.5 w-2.5 rounded-[3px] bg-teal-700" aria-hidden="true"></i>
+            Tu estadía
+          </span>
+        </div>
+      </div>
+
+      <p
+        class="calendario-resumen mt-3 text-center font-nunito text-[0.92rem] font-semibold text-slate-600 data-[error=true]:text-red-700"
+        id="cal-resumen"
+      >
+        Selecciona tu fecha de llegada.
+      </p>
+      <input type="hidden" id="llegada" name="llegada" />
+      <input type="hidden" id="salida" name="salida" />
+    </div>
+
+    <div class="campo flex flex-col gap-2 text-left">
+      <label for="nombre" class={claseEtiqueta}>Nombre</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="given-name" required class={claseInput} />
+    </div>
+
+    <div class="campo flex flex-col gap-2 text-left">
+      <label for="apellido" class={claseEtiqueta}>Apellido</label>
+      <input type="text" id="apellido" name="apellido" autocomplete="family-name" required class={claseInput} />
+    </div>
+
+    <div class="campo flex flex-col gap-2 text-left">
+      <label for="rut" class={claseEtiqueta}>RUT</label>
+      <input
+        type="text"
+        id="rut"
+        name="rut"
+        inputmode="text"
+        autocomplete="off"
+        placeholder="12.345.678-9"
+        maxlength="12"
+        required
+        class={claseInput}
+      />
+    </div>
+
+    <div class="campo flex flex-col gap-2 text-left">
+      <label for="correo" class={claseEtiqueta}>Correo electrónico</label>
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        autocomplete="email"
+        placeholder="tucorreo@ejemplo.com"
+        required
+        class={claseInput}
+      />
+    </div>
+
+    <div class="campo flex flex-col gap-2 text-left">
+      <label for="celular" class={claseEtiqueta}>Número de celular</label>
+      <input
+        type="tel"
+        id="celular"
+        name="celular"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="+56 9 1234 5678"
+        required
+        class={claseInput}
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="col-span-full justify-self-center rounded-full border-0 bg-yellow-200 px-11 py-3.5 font-nunito text-[clamp(1rem,1.6vw,1.3rem)] font-bold text-slate-900 shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:bg-yellow-300"
+    >
+      Solicitar reserva por WhatsApp
+    </button>
+
+    <p
+      class="reserva-mensaje col-span-full m-0 font-nunito text-base font-semibold text-green-800 data-[error=true]:text-red-700"
+      id="reserva-mensaje"
+      role="status"
+    >
+    </p>
+
+    <div
+      class="reserva-confirmacion col-span-full mt-2 hidden flex-col gap-3 rounded-[14px] border border-teal-700/35 bg-teal-50 p-6 text-left"
+      id="reserva-confirmacion"
+    >
+      <p class="reserva-confirmacion-titulo font-nunito text-[1.05rem] font-bold text-teal-700">¡Solicitud lista!</p>
+      <p class="reserva-confirmacion-texto font-nunito text-[0.95rem] leading-[1.6] text-slate-700">
+        Abrimos WhatsApp con el detalle de tu reserva. Si no se abrió, usa el botón de abajo. También puedes recibir
+        una copia de la confirmación en tu correo electrónico.
+      </p>
+      <div class="reserva-confirmacion-botones mt-1 flex flex-wrap gap-3 max-[520px]:flex-col">
+        <a
+          class="btn-whatsapp-simple inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-2.5 font-nunito text-[0.92rem] font-bold text-slate-950 no-underline shadow-[0_8px_18px_rgba(37,211,102,0.3)] transition hover:-translate-y-0.5 hover:bg-[#1ebe58] max-[520px]:w-full"
+          id="btn-whatsapp-confirmacion"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer">Abrir WhatsApp</a
+        >
+        <a
+          class="btn-correo inline-flex items-center justify-center rounded-full border border-teal-700/45 bg-white px-6 py-2.5 font-nunito text-[0.92rem] font-bold text-teal-700 no-underline shadow-[0_8px_18px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:bg-teal-700 hover:text-white max-[520px]:w-full"
+          id="btn-correo-confirmacion"
+          href="#">Enviar confirmación a mi correo</a
+        >
+      </div>
+    </div>
+  </form>
+</section>

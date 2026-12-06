@@ -1,0 +1,49 @@
+---
+import type { Opinion } from '../data/opiniones';
+
+interface Props {
+  opiniones: Opinion[];
+}
+
+const { opiniones } = Astro.props;
+
+const total = opiniones.length;
+const suma = opiniones.reduce((acc, opinion) => acc + opinion.estrellas, 0);
+const promedio = total === 0 ? 0 : suma / total;
+const estrellasLlenas = '★'.repeat(Math.round(promedio)) + '☆'.repeat(5 - Math.round(promedio));
+const conteo = [5, 4, 3, 2, 1].map((valor) => ({
+  valor,
+  cantidad: opiniones.filter((opinion) => opinion.estrellas === valor).length,
+  porcentaje: total === 0 ? 0 : Math.round((opiniones.filter((opinion) => opinion.estrellas === valor).length / total) * 100),
+}));
+---
+
+<div
+  class="resena-general mx-auto my-8 mb-10 flex w-[min(95%,56rem)] flex-wrap items-center gap-12 rounded-2xl bg-white px-10 py-8 shadow-[0_10px_30px_rgba(15,23,42,0.1)] max-[900px]:w-full max-[900px]:flex-col max-[900px]:gap-6 max-[900px]:p-6 max-[900px]:text-center"
+>
+  <div class="resena-promedio flex flex-col items-center gap-1.5">
+    <span class="resena-numero font-display text-[clamp(3rem,8vw,5rem)] font-bold text-slate-900" id="resena-promedio-numero">
+      {promedio.toFixed(1)}
+    </span>
+    <div class="resena-estrellas-grande text-[1.4rem] tracking-[0.25em] text-amber-500" id="resena-estrellas-grande">
+      {estrellasLlenas}
+    </div>
+    <span class="resena-total font-nunito text-[0.95rem] text-slate-600" id="resena-total">
+      Basado en {total} opiniones
+    </span>
+  </div>
+
+  <div class="resena-barras flex min-w-[16rem] flex-1 flex-col gap-2.5">
+    {
+      conteo.map((fila) => (
+        <div class="barra-fila grid grid-cols-[6rem_1fr_2rem] items-center gap-3 max-[900px]:grid-cols-[5.4rem_1fr_1.6rem] max-[900px]:gap-2.5">
+          <span class="barra-label font-nunito text-[0.9rem] text-slate-600">{fila.valor} estrellas</span>
+          <div class="barra-track h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div class="barra-relleno h-full bg-amber-500" style={`width: ${fila.porcentaje}%`} />
+          </div>
+          <span class="barra-cantidad text-right font-nunito text-[0.9rem] text-slate-600">{fila.cantidad}</span>
+        </div>
+      ))
+    }
+  </div>
+</div>

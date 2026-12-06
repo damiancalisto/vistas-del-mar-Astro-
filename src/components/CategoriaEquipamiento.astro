@@ -1,0 +1,31 @@
+---
+import type { CategoriaEquipamiento } from '../data/equipamiento';
+
+interface Props {
+  categoria: CategoriaEquipamiento;
+}
+
+const { categoria } = Astro.props;
+---
+
+<article
+  data-category={categoria.categoria}
+  class:list={[
+    'equipamiento-categoria flex flex-col gap-4 rounded-2xl border border-transparent bg-white p-7 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)]',
+    categoria.ancha && 'col-span-full',
+  ]}
+>
+  <div class="equipamiento-cabecera flex items-center gap-3.5">
+    <i data-lucide={categoria.icono} class="equipamiento-icono h-8 w-8 shrink-0 text-teal-700"></i>
+    <h2 class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] text-slate-900">{categoria.titulo}</h2>
+  </div>
+
+  <ul
+    class:list={[
+      'equipamiento-lista flex list-disc flex-col gap-2.5 pl-5 font-nunito text-[0.98rem] leading-[1.7] text-slate-700 marker:text-teal-700',
+      categoria.listaDoble && 'md:grid md:grid-cols-2 md:gap-x-8',
+    ]}
+  >
+    {categoria.items.map((item) => <li>{item}</li>)}
+  </ul>
+</article>
