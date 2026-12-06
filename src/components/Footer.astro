@@ -1,0 +1,120 @@
+---
+const anio = new Date().getFullYear();
+
+const enlaces = [
+  { href: '/', label: 'Inicio' },
+  { href: '/tarifas/', label: 'Tarifas' },
+  { href: '/servicio/', label: 'Servicio' },
+  { href: '/paseos/', label: 'Paseos y excursiones' },
+  { href: '/paseos/categoria/', label: 'Categorías de paseos' },
+  { href: '/equipamiento/', label: 'Equipamiento' },
+  { href: '/opiniones/', label: 'Opiniones' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+
+const claseEnlace =
+  'font-nunito text-[0.95rem] text-slate-300 no-underline transition hover:text-teal-300';
+---
+
+<footer class="site-footer bg-slate-900 px-8 pb-6 pt-14 text-left text-slate-200 max-[900px]:px-5 max-[900px]:pb-6 max-[900px]:pt-12">
+  <div
+    class="footer-contenido mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 min-[901px]:grid-cols-[1.4fr_0.8fr_1.2fr] max-[600px]:grid-cols-1 max-[900px]:grid-cols-2"
+  >
+    <div class="footer-marca flex max-[600px]:col-span-1 max-[900px]:col-span-2 flex-col gap-3.5">
+      <span class="footer-nombre font-display text-[clamp(1.7rem,3vw,2.3rem)] font-semibold leading-tight text-[#FDFBF7]">
+        Cabaña Rutas del Mar
+      </span>
+      <p class="max-w-sm font-nunito text-[0.95rem] leading-[1.7] text-slate-400">
+        Refugio frente a la naturaleza en Linao, Ancud. Un lugar para descansar, recorrer Chiloé y
+        disfrutar del mar.
+      </p>
+    </div>
+
+    <div class="footer-columna flex flex-col gap-4">
+      <h2 class="font-nunito text-[0.82rem] font-bold uppercase tracking-[0.16em] text-teal-300">Navegación</h2>
+      <nav class="footer-nav flex flex-col gap-2.5" aria-label="Navegación del pie de página">
+        {enlaces.map((enlace) => <a href={enlace.href} class={claseEnlace}>{enlace.label}</a>)}
+      </nav>
+    </div>
+
+    <div class="footer-columna flex flex-col gap-4">
+      <h2 class="font-nunito text-[0.82rem] font-bold uppercase tracking-[0.16em] text-teal-300">Contacto</h2>
+      <div class="footer-contacto flex flex-col gap-3">
+        <a
+          href="https://wa.me/56928251817"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-start gap-2.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mt-0.5 h-4 w-4 shrink-0 text-teal-300">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+            ></path>
+          </svg>
+          <span>+56 9 2825 1817</span>
+        </a>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=-41.967089%2C-73.558993"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-start gap-2.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mt-0.5 h-4 w-4 shrink-0 text-teal-300">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"></path>
+            <circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          </svg>
+          <span>Ruta Costera Chacao - Quemchi, Km 20.700, Sector Linao, Ancud</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="footer-inferior mx-auto mt-10 flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-slate-400/20 pt-5 font-nunito text-[0.85rem] text-slate-400 max-[600px]:flex-col max-[600px]:text-center"
+  >
+    <span>© {anio} Cabaña Rutas del Mar. Todos los derechos reservados.</span>
+
+    <div class="footer-redes flex gap-2.5">
+      <a
+        class="footer-red grid h-8 w-8 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="h-4 w-4">
+          <path
+            fill="currentColor"
+            d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.75-2.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
+          ></path>
+        </svg>
+      </a>
+
+      <a
+        class="footer-red grid h-8 w-8 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
+        href="https://www.facebook.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="h-4 w-4">
+          <path
+            fill="currentColor"
+            d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.8c0-2.2 1.3-3.4 3.3-3.4.9 0 1.9.2 1.9.2v2.1h-1.1c-1.1 0-1.4.7-1.4 1.4V12h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>

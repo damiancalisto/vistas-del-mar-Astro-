@@ -1,0 +1,87 @@
+---
+interface SlideCarrusel {
+  src: string;
+  alt: string;
+  clase?: string;
+}
+
+interface Props {
+  slides: SlideCarrusel[];
+  clase?: string;
+}
+
+const { slides, clase = '' } = Astro.props;
+
+const esGrande = clase.includes('slider-grande');
+const esSlider = clase.includes('slider') && !esGrande;
+
+const ancho = esGrande
+  ? 'w-[min(95%,80rem)]'
+  : esSlider
+    ? 'w-[min(95%,70rem)]'
+    : 'w-[min(95%,60rem)]';
+
+const alto = esGrande
+  ? 'h-[clamp(20rem,60vw,38rem)] max-[900px]:h-[clamp(14rem,68vw,26rem)]'
+  : esSlider
+    ? 'h-[clamp(18rem,55vw,34rem)] max-[900px]:h-[clamp(13rem,62vw,24rem)]'
+    : 'h-[clamp(16rem,45vw,30rem)] max-[900px]:h-[clamp(12rem,58vw,22rem)]';
+
+const claseBoton =
+  'carrusel-btn absolute top-1/2 z-[2] grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border-0 bg-slate-900/55 text-xl text-[#FDFBF7] transition hover:bg-slate-900/80 max-[520px]:h-9 max-[520px]:w-9 max-[900px]:h-10 max-[900px]:w-10 max-[900px]:text-base';
+---
+
+<div class:list={['carrusel relative mt-10 max-[900px]:mt-8 max-[900px]:w-full', ancho, clase]}>
+  <button class:list={[claseBoton, 'carrusel-prev left-4 max-[900px]:left-2']} type="button" aria-label="Foto anterior">
+    &#10094;
+  </button>
+
+  <div class="carrusel-pista block w-full overflow-hidden rounded-xl shadow-[0_10px_30px_rgba(15,23,42,0.25)]">
+    <div class="carrusel-track flex transition-transform duration-500 ease-linear">
+      {
+        slides.map((slide) => {
+          const esVertical = slide.clase?.includes('slide-vertical') ?? false;
+          const esPorton = slide.clase?.includes('foto-porton') ?? false;
+          const conFondo = esVertical || esPorton;
+          const anchoImagen = conFondo ? 'w-auto' : 'w-full';
+
+          return (
+            <figure
+              class:list={[
+                'carrusel-slide shrink-0 grow-0 basis-full',
+                conFondo && 'relative overflow-hidden bg-slate-900',
+              ]}
+            >
+              {conFondo && (
+                <div
+                  class="absolute -inset-8 bg-cover bg-center blur-lg brightness-[0.45]"
+                  style={`background-image: url('${slide.src}')`}
+                  aria-hidden="true"
+                />
+              )}
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                class:list={[
+                  'block cursor-zoom-in object-cover transition-transform duration-[400ms] hover:scale-[1.12]',
+                  alto,
+                  anchoImagen,
+                  esVertical && 'relative z-[1] mx-auto aspect-[9/16]',
+                  esPorton && 'relative z-[1] mx-auto object-contain',
+                ]}
+              />
+            </figure>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <button
+    class:list={[claseBoton, 'carrusel-next right-4 max-[900px]:right-2']}
+    type="button"
+    aria-label="Foto siguiente"
+  >
+    &#10095;
+  </button>
+</div>

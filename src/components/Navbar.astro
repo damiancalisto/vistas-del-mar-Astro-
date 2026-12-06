@@ -1,0 +1,58 @@
+---
+interface Props {
+  mostrarInicio?: boolean;
+}
+
+const { mostrarInicio = true } = Astro.props;
+
+const enlaces = [
+  ...(mostrarInicio ? [{ href: '/', label: 'Inicio' }] : []),
+  { href: '/tarifas/', label: 'Tarifas' },
+  { href: '/servicio/', label: 'Servicio' },
+  { href: '/paseos/', label: 'Paseos y excursiones' },
+  { href: '/equipamiento/', label: 'Equipamiento' },
+  { href: '/opiniones/', label: 'Opiniones' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+
+const rutaActual = Astro.url.pathname;
+const esActivo = (href: string) => (href === '/' ? rutaActual === '/' : rutaActual.startsWith(href));
+
+const claseEnlace =
+  'px-3 py-1.5 font-nunito text-base font-semibold text-white no-underline whitespace-nowrap transition hover:text-teal-300 hover:underline lg:text-lg max-[900px]:rounded-[10px] max-[900px]:px-3.5 max-[900px]:py-2.5 max-[900px]:text-left max-[900px]:hover:bg-white/10 max-[900px]:hover:no-underline';
+const claseEnlaceActivo = 'bg-white/15 text-teal-200 lg:text-teal-300';
+---
+
+<header
+  class="menu-top fixed right-4 top-4 z-50 rounded-2xl bg-slate-950/80 p-2 text-white shadow-lg backdrop-blur-md max-[900px]:inset-x-3 max-[900px]:top-3 max-[900px]:flex max-[900px]:flex-col max-[900px]:items-end"
+>
+  <button
+    type="button"
+    class="menu-toggle group ml-auto hidden h-11 w-11 flex-col items-center justify-center gap-1 rounded-full border-0 bg-white/10 p-2.5 transition hover:bg-white/20 max-[900px]:flex"
+    aria-label="Abrir menú de navegación"
+    aria-expanded="false"
+    aria-controls="menu-nav"
+  >
+    <span class="block h-0.5 w-full rounded bg-[#FDFBF7] transition-transform duration-200"></span>
+    <span class="block h-0.5 w-full rounded bg-[#FDFBF7] transition-opacity duration-200"></span>
+    <span class="block h-0.5 w-full rounded bg-[#FDFBF7] transition-transform duration-200"></span>
+  </button>
+
+  <nav
+    id="menu-nav"
+    aria-label="Navegación principal"
+    class="menu-nav flex flex-wrap justify-end gap-1.5 max-[900px]:mt-2 max-[900px]:hidden max-[900px]:w-64 max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:gap-1 max-[900px]:p-1"
+  >
+    {
+      enlaces.map((enlace) => (
+        <a
+          href={enlace.href}
+          class:list={[claseEnlace, esActivo(enlace.href) && claseEnlaceActivo]}
+          aria-current={esActivo(enlace.href) ? 'page' : undefined}
+        >
+          {enlace.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
