@@ -161,7 +161,7 @@ if (formReserva) {
   ];
 
   const DIA_BASE =
-    'cal-dia grid aspect-square place-items-center rounded-[10px] border-0 p-0 font-nunito text-[0.9rem] transition-colors enabled:hover:bg-teal-50';
+    'cal-dia grid aspect-square min-h-10 place-items-center rounded-[10px] border-0 p-0 font-nunito text-[0.9rem] transition-colors enabled:hover:bg-teal-50';
   const DIA_VACIO = 'invisible cursor-default';
   const DIA_PASADO = 'cursor-not-allowed text-slate-300';
   const DIA_OCUPADO = 'cursor-not-allowed bg-red-100 text-red-700 line-through';

@@ -28,7 +28,7 @@ const alto = esGrande
     : 'h-[clamp(16rem,45vw,30rem)] max-[900px]:h-[clamp(12rem,58vw,22rem)]';
 
 const claseBoton =
-  'carrusel-btn absolute top-1/2 z-[2] grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border-0 bg-slate-900/55 text-xl text-[#FDFBF7] transition hover:bg-slate-900/80 max-[520px]:h-9 max-[520px]:w-9 max-[900px]:h-10 max-[900px]:w-10 max-[900px]:text-base';
+  'carrusel-btn absolute top-1/2 z-[2] grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border-0 bg-slate-900/55 text-xl text-[#FDFBF7] transition hover:bg-slate-900/80 max-[900px]:h-11 max-[900px]:w-11 max-[900px]:text-base';
 ---
 
 <div class:list={['carrusel relative mt-10 max-[900px]:mt-8 max-[900px]:w-full', ancho, clase]}>
@@ -62,6 +62,9 @@ const claseBoton =
               <img
                 src={slide.src}
                 alt={slide.alt}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
                 class:list={[
                   'block cursor-zoom-in object-cover transition-transform duration-[400ms] hover:scale-[1.12]',
                   alto,

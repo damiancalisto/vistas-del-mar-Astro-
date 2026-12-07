@@ -13,7 +13,7 @@ const estrellasGrande = document.getElementById('resena-estrellas-grande');
 const totalOpiniones = document.getElementById('resena-total');
 
 const CLASE_OPINION =
-  'opinion-card flex flex-col gap-3 rounded-2xl border border-transparent bg-white px-8 py-7 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)]';
+  'opinion-card flex flex-col gap-3 rounded-2xl border border-transparent bg-white px-6 py-6 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)] sm:px-8 sm:py-7';
 const CLASE_ESTRELLAS = 'opinion-estrellas text-[1.1rem] tracking-[0.2em] text-amber-500';
 const CLASE_TEXTO = 'opinion-texto font-nunito text-base leading-[1.7] text-slate-700';
 const CLASE_AUTOR = 'opinion-autor mt-auto font-nunito text-[0.98rem] font-bold text-slate-900';

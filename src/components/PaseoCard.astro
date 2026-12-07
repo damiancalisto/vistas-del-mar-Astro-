@@ -42,11 +42,11 @@ const busqueda = [paseo.title, paseo.summary, paseo.difficulty, ...paseo.categor
       src={paseo.image}
       alt={paseo.imageAlt}
       loading={prioridad ? 'eager' : 'lazy'}
-      class="h-60 w-full object-cover transition duration-700 group-hover:scale-105"
+      class="h-52 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-60"
     />
     <span class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/5 to-transparent"></span>
     <span
-      class="absolute left-5 top-5 rounded-full border border-white/30 bg-slate-950/55 px-3 py-1 font-nunito text-[0.68rem] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md"
+      class="absolute left-4 top-4 rounded-full border border-white/30 bg-slate-950/55 px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:left-5 sm:top-5"
     >
       {paseo.difficulty}
     </span>
@@ -61,13 +61,13 @@ const busqueda = [paseo.title, paseo.summary, paseo.difficulty, ...paseo.categor
     </span>
   </a>
 
-  <div class="flex flex-1 flex-col gap-3 p-6">
+  <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <div class="flex flex-wrap gap-2">
       {
         etiquetasCategoria.map((categoria) => (
           <a
             href={`/paseos/categoria/${categoria.slug}/`}
-            class="rounded-full border border-teal-700/20 bg-teal-50 px-2.5 py-1 font-nunito text-[0.68rem] font-bold uppercase tracking-[0.12em] text-teal-800 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
+            class="inline-flex min-h-10 items-center rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.1em] text-teal-800 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
           >
             {categoria.nombre}
           </a>
@@ -76,7 +76,7 @@ const busqueda = [paseo.title, paseo.summary, paseo.difficulty, ...paseo.categor
     </div>
 
     <h2 class="font-display text-[1.55rem] font-semibold leading-tight text-slate-900">
-      <a href={href} class="no-underline transition hover:text-teal-800">{paseo.title}</a>
+      <a href={href} class="inline-flex min-h-10 items-center no-underline transition hover:text-teal-800">{paseo.title}</a>
     </h2>
 
     <p class="font-nunito text-[0.98rem] leading-relaxed text-slate-600">{paseo.summary}</p>
@@ -87,7 +87,7 @@ const busqueda = [paseo.title, paseo.summary, paseo.difficulty, ...paseo.categor
       </span>
       <a
         href={href}
-        class="inline-flex shrink-0 items-center gap-1.5 font-nunito text-sm font-bold text-teal-700 no-underline transition hover:gap-2.5 hover:text-teal-900"
+        class="inline-flex min-h-10 shrink-0 items-center gap-1.5 py-1.5 font-nunito text-sm font-bold text-teal-700 no-underline transition hover:gap-2.5 hover:text-teal-900"
       >
         Ver detalle
         <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">

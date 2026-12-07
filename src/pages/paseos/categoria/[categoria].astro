@@ -28,16 +28,16 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
 
     <div class="mx-auto w-full max-w-6xl">
       <nav aria-label="Migas de pan" class="flex flex-wrap items-center gap-2 font-nunito text-sm text-slate-300">
-        <a href="/" class="text-slate-300 no-underline transition hover:text-teal-300">Inicio</a>
+        <a href="/" class="inline-flex min-h-10 items-center text-slate-300 no-underline transition hover:text-teal-300">Inicio</a>
         <span class="text-slate-500">/</span>
-        <a href="/paseos/" class="text-slate-300 no-underline transition hover:text-teal-300">Paseos</a>
+        <a href="/paseos/" class="inline-flex min-h-10 items-center text-slate-300 no-underline transition hover:text-teal-300">Paseos</a>
         <span class="text-slate-500">/</span>
-        <a href="/paseos/categoria/" class="text-slate-300 no-underline transition hover:text-teal-300">Categorías</a>
+        <a href="/paseos/categoria/" class="inline-flex min-h-10 items-center text-slate-300 no-underline transition hover:text-teal-300">Categorías</a>
         <span class="text-slate-500">/</span>
         <span class="text-teal-300">{categoria.nombre}</span>
       </nav>
 
-      <p class="mt-10 font-nunito text-[0.72rem] font-bold uppercase tracking-[0.22em] text-teal-300">
+      <p class="mt-10 font-nunito text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
         Categoría · {tarjetas.length} {tarjetas.length === 1 ? 'paseo' : 'paseos'}
       </p>
       <h1 class="mt-2 max-w-4xl font-display text-[clamp(2.8rem,7vw,5.4rem)] font-semibold leading-[0.95]">
@@ -55,7 +55,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
         <p class="font-nunito text-sm font-semibold text-slate-600">
           Recorridos dentro de <span class="text-teal-700">{categoria.nombre}</span>
         </p>
-        <a href="/paseos/" class="font-nunito text-sm font-bold text-teal-700 no-underline hover:text-teal-900">
+        <a href="/paseos/" class="inline-flex min-h-11 items-center font-nunito text-sm font-bold text-teal-700 no-underline hover:text-teal-900">
           Cambiar filtros
         </a>
       </div>
@@ -65,7 +65,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
           otrasCategorias.map((otra) => (
             <a
               href={`/paseos/categoria/${otra.slug}/`}
-              class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-600 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
+              class="inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-600 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
             >
               {otra.nombre}
             </a>
@@ -85,7 +85,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
         </div>
       ) : (
         <div class="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/80 p-10 text-center shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)]">
-          <p class="font-nunito text-[0.72rem] font-bold uppercase tracking-[0.2em] text-teal-700">
+          <p class="font-nunito text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
             Estado vacío
           </p>
           <p class="mt-3 font-display text-3xl font-semibold text-slate-900">
@@ -97,7 +97,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
           </p>
           <a
             href="/paseos/"
-            class="mt-6 inline-flex rounded-full bg-teal-700 px-6 py-3 font-nunito text-sm font-bold text-white no-underline transition hover:-translate-y-0.5 hover:bg-teal-800"
+            class="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-teal-700 px-6 py-3 font-nunito text-sm font-bold text-white no-underline transition hover:-translate-y-0.5 hover:bg-teal-800"
           >
             Ver todos los paseos
           </a>
@@ -105,7 +105,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
             {otrasCategorias.map((otra) => (
               <a
                 href={`/paseos/categoria/${otra.slug}/`}
-                class="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-600 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
+                class="inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 font-nunito text-xs font-bold uppercase tracking-[0.12em] text-slate-600 no-underline transition hover:border-teal-700 hover:bg-teal-700 hover:text-white"
               >
                 {otra.nombre}
               </a>
@@ -124,7 +124,7 @@ const otrasCategorias = categorias.filter((otra) => otra.slug !== categoria.slug
       </div>
       <a
         href="/paseos/"
-        class="inline-flex shrink-0 rounded-full bg-teal-500 px-6 py-3 font-nunito font-bold text-slate-950 no-underline transition hover:-translate-y-0.5 hover:bg-teal-400"
+        class="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-teal-500 px-6 py-3 font-nunito font-bold text-slate-950 no-underline transition hover:-translate-y-0.5 hover:bg-teal-400 sm:w-auto"
       >
         Ver todos los paseos
       </a>

@@ -13,7 +13,7 @@ const enlaces = [
 ];
 
 const claseEnlace =
-  'font-nunito text-[0.95rem] text-slate-300 no-underline transition hover:text-teal-300';
+  'inline-flex min-h-11 items-center font-nunito text-[0.95rem] text-slate-300 no-underline transition hover:text-teal-300';
 ---
 
 <footer class="site-footer bg-slate-900 px-8 pb-6 pt-14 text-left text-slate-200 max-[900px]:px-5 max-[900px]:pb-6 max-[900px]:pt-12">
@@ -32,7 +32,7 @@ const claseEnlace =
 
     <div class="footer-columna flex flex-col gap-4">
       <h2 class="font-nunito text-[0.82rem] font-bold uppercase tracking-[0.16em] text-teal-300">Navegación</h2>
-      <nav class="footer-nav flex flex-col gap-2.5" aria-label="Navegación del pie de página">
+      <nav class="footer-nav flex flex-col gap-0.5" aria-label="Navegación del pie de página">
         {enlaces.map((enlace) => <a href={enlace.href} class={claseEnlace}>{enlace.label}</a>)}
       </nav>
     </div>
@@ -44,7 +44,7 @@ const claseEnlace =
           href="https://wa.me/56928251817"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-start gap-2.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
+          class="flex min-h-11 items-start gap-2.5 py-1.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mt-0.5 h-4 w-4 shrink-0 text-teal-300">
             <path
@@ -63,7 +63,7 @@ const claseEnlace =
           href="https://www.google.com/maps/search/?api=1&query=-41.967089%2C-73.558993"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-start gap-2.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
+          class="flex min-h-11 items-start gap-2.5 py-1.5 font-nunito text-[0.95rem] leading-[1.5] text-slate-300 no-underline transition hover:text-teal-300"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mt-0.5 h-4 w-4 shrink-0 text-teal-300">
             <path
@@ -87,7 +87,7 @@ const claseEnlace =
 
     <div class="footer-redes flex gap-2.5">
       <a
-        class="footer-red grid h-8 w-8 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
+        class="footer-red grid h-11 w-11 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
         href="https://www.instagram.com/"
         target="_blank"
         rel="noopener noreferrer"
@@ -102,7 +102,7 @@ const claseEnlace =
       </a>
 
       <a
-        class="footer-red grid h-8 w-8 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
+        class="footer-red grid h-11 w-11 place-items-center rounded-full border border-slate-400/30 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-300 hover:text-slate-900"
         href="https://www.facebook.com/"
         target="_blank"
         rel="noopener noreferrer"

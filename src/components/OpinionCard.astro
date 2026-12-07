@@ -11,7 +11,7 @@ const estrellasTexto = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
 
 <article
-  class="opinion-card flex flex-col gap-3 rounded-2xl border border-transparent bg-white px-8 py-7 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)]"
+  class="opinion-card flex flex-col gap-3 rounded-2xl border border-transparent bg-white px-6 py-6 text-left shadow-[0_10px_30px_rgba(15,23,42,0.1)] transition hover:-translate-y-1.5 hover:border-teal-700/45 hover:shadow-[0_18px_40px_rgba(15,118,110,0.18)] sm:px-8 sm:py-7"
 >
   <div class="opinion-estrellas text-[1.1rem] tracking-[0.2em] text-amber-500">{estrellasTexto(opinion.estrellas)}</div>
   <p class="opinion-texto font-nunito text-base leading-[1.7] text-slate-700">"{opinion.texto}"</p>

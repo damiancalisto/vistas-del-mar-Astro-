@@ -22,7 +22,7 @@ const { tarifa } = Astro.props;
     Temporada Actual
   </span>
 
-  <h2 class="font-display text-[clamp(2rem,5vw,3rem)] tracking-[0.18em] text-slate-900">{tarifa.Temporada}</h2>
+  <h2 class="font-display text-[clamp(1.75rem,5vw,3rem)] tracking-[0.08em] text-slate-900 sm:tracking-[0.18em]">{tarifa.Temporada}</h2>
   <p class="tarifa-meses font-nunito text-[0.95rem] text-slate-600">{tarifa.meses}</p>
   <p class="tarifa-precio font-display text-[clamp(3.4rem,9vw,5rem)] font-bold leading-[0.95] text-teal-700">
     {tarifa.precio}
@@ -37,7 +37,7 @@ const { tarifa } = Astro.props;
 
   <a
     href="/#reserva"
-    class="tarifa-boton mt-5 self-center rounded-full bg-gradient-to-r from-teal-700 to-teal-400 px-10 py-3.5 font-nunito font-bold text-white no-underline shadow-[0_14px_30px_rgba(15,118,110,0.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,118,110,0.28)]"
+    class="tarifa-boton mt-5 inline-flex min-h-12 items-center justify-center self-center rounded-full bg-gradient-to-r from-teal-700 to-teal-400 px-10 py-3.5 text-center font-nunito font-bold text-white no-underline shadow-[0_14px_30px_rgba(15,118,110,0.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,118,110,0.28)] max-[420px]:w-full"
   >
     Consultar Disponibilidad
   </a>

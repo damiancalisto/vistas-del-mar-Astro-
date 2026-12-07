@@ -68,10 +68,31 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    touch-action: manipulation;
+  }
+
+  .carrusel {
+    overscroll-behavior-x: contain;
+  }
+
+  .carrusel-track {
+    touch-action: pan-y;
   }
 
   ::selection {
@@ -93,5 +114,14 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* En móviles, evita el zoom automático de iOS al enfocar formularios. */
+@media (max-width: 900px) {
+  input:not([type='hidden']),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

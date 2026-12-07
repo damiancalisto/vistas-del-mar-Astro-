@@ -1,14 +1,14 @@
 ---
 const claseCampo =
-  'w-full rounded-xl border border-slate-400/60 px-4 py-3 font-nunito text-[0.98rem] text-slate-800 resize-y outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30';
+  'w-full rounded-xl border border-slate-400/60 px-4 py-3 font-nunito text-base text-slate-800 resize-y outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30';
 ---
 
 <div class="modal-opinion fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/55 p-4" id="modal-opinion">
   <div
-    class="modal-opinion-contenido relative flex w-[min(90%,32rem)] flex-col gap-5 rounded-[18px] bg-white px-11 py-10 shadow-[0_30px_60px_rgba(15,23,42,0.25)] max-[900px]:max-h-[90vh] max-[900px]:w-full max-[900px]:overflow-y-auto max-[900px]:px-5 max-[900px]:py-7"
+    class="modal-opinion-contenido relative flex w-[min(90%,32rem)] flex-col gap-5 rounded-[18px] bg-white px-11 py-10 shadow-[0_30px_60px_rgba(15,23,42,0.25)] max-[900px]:max-h-[90dvh] max-[900px]:w-full max-[900px]:overflow-y-auto max-[900px]:px-5 max-[900px]:py-7"
   >
     <button
-      class="modal-cerrar absolute right-5 top-4 border-0 bg-transparent text-[2rem] leading-none text-slate-600"
+      class="modal-cerrar absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border-0 bg-transparent text-[2rem] leading-none text-slate-600 transition hover:bg-slate-100"
       id="modal-cerrar"
       aria-label="Cerrar"
     >
@@ -27,12 +27,12 @@ const claseCampo =
 
       <div class="form-opinion-grupo flex flex-col gap-2.5">
         <label class="font-nunito font-bold text-slate-900">Calificación</label>
-        <div class="calificacion-estrellas flex gap-1.5" id="calificacion-estrellas">
-          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="1" aria-label="1 estrella">★</button>
-          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="2" aria-label="2 estrellas">★</button>
-          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="3" aria-label="3 estrellas">★</button>
-          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="4" aria-label="4 estrellas">★</button>
-          <button type="button" class="estrella-btn border-0 bg-transparent text-[2rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="5" aria-label="5 estrellas">★</button>
+        <div class="calificacion-estrellas flex gap-0.5" id="calificacion-estrellas">
+          <button type="button" class="estrella-btn inline-grid h-11 w-11 place-items-center border-0 bg-transparent text-[1.9rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="1" aria-label="1 estrella">★</button>
+          <button type="button" class="estrella-btn inline-grid h-11 w-11 place-items-center border-0 bg-transparent text-[1.9rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="2" aria-label="2 estrellas">★</button>
+          <button type="button" class="estrella-btn inline-grid h-11 w-11 place-items-center border-0 bg-transparent text-[1.9rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="3" aria-label="3 estrellas">★</button>
+          <button type="button" class="estrella-btn inline-grid h-11 w-11 place-items-center border-0 bg-transparent text-[1.9rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="4" aria-label="4 estrellas">★</button>
+          <button type="button" class="estrella-btn inline-grid h-11 w-11 place-items-center border-0 bg-transparent text-[1.9rem] leading-none text-slate-300 transition-colors hover:text-amber-500" data-valor="5" aria-label="5 estrellas">★</button>
         </div>
         <input type="hidden" id="opinion-calificacion" name="calificacion" value="0" required />
       </div>
@@ -50,7 +50,7 @@ const claseCampo =
 
       <button
         type="submit"
-        class="boton-enviar-opinion self-center rounded-full bg-teal-700 px-10 py-3 font-nunito font-bold text-white shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-[0_12px_24px_rgba(15,118,110,0.24)]"
+        class="boton-enviar-opinion inline-flex min-h-12 w-full items-center justify-center self-center rounded-full bg-teal-700 px-10 py-3 font-nunito font-bold text-white shadow-[0_10px_20px_rgba(15,118,110,0.18)] transition hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-[0_12px_24px_rgba(15,118,110,0.24)] sm:w-auto"
       >
         Publicar opinión
       </button>

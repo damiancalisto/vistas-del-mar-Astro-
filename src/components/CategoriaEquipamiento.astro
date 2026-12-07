@@ -40,7 +40,7 @@ const { categoria } = Astro.props;
     </span>
   </div>
 
-  <div class:list={['flex flex-1 flex-col gap-4 p-7', categoria.ancha && 'md:justify-center']}>
+  <div class:list={['flex flex-1 flex-col gap-4 p-5 sm:p-7', categoria.ancha && 'md:justify-center']}>
     <h2 class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] text-slate-900">{categoria.titulo}</h2>
 
     <ul
